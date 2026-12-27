@@ -1,0 +1,225 @@
+/* ---------- Colors: from your swatches ---------- */
+:root {
+  --paper: #ffffff;
+  --ink: #232b22;              /* main text */
+  --muted: #585d52;          /* secondary text */
+  --brand: #365333;          /* headings, buttons */
+  --accent: #c7c6b7;        /* underlines, hover color */
+  --on-accent: #365333;  /* text on top of the accent color */
+  --status: #365333;        /* the word "Available" */
+  --stone: #f1f0ea;          /* soft section background */
+  --mist: #eceef4;            /* second soft background */
+  --line: #ddd9d2;
+  --footer-bg: #365333;
+  --footer-muted: #d5dccf;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--brand); }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--brand);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
+h3 { font-size: 1.6rem; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+section { padding: 3.5rem 0; }
+
+
+/* A thin strip of your three paint colors at the very top */
+body::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg, #8893b3 0 33.33%, #c7c6b7 33.33% 66.66%, #365333 66.66% 100%);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.site-name { font-family: var(--serif); font-size: 1.7rem; color: var(--brand); text-decoration: none; }
+.site-header nav a {
+  margin-left: 1.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+.site-header nav a:hover { color: var(--brand); border-color: var(--accent); }
+.site-header nav a[aria-current="page"] { color: var(--brand); border-color: var(--accent); }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  background: var(--brand);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.button:hover { background: var(--accent); color: var(--on-accent); }
+
+/* ---------- Home page ---------- */
+.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; padding-top: 2rem; }
+.portrait { background: var(--stone); min-height: 320px; }
+.lede { font-size: 1.2rem; color: var(--muted); max-width: 26em; margin: 0 0 1.75rem; }
+
+.about { background: var(--stone); }
+.about .wrap { max-width: 680px; }
+
+.explore { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.panel { display: block; padding: 2rem; text-decoration: none; color: var(--ink); }
+.panel h3 { margin-bottom: 0.3em; }
+.panel p { margin: 0; color: var(--muted); }
+.panel.blue { background: var(--mist); }
+.panel.sand { background: var(--stone); }
+.panel:hover { outline: 2px solid var(--accent); }
+
+/* ---------- Page titles (Works, Blog) ---------- */
+.page-title { padding-bottom: 1rem; }
+.page-title p { color: var(--muted); max-width: 32em; margin: 0; }
+
+/* ---------- Works page ---------- */
+.work { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; align-items: start; margin-bottom: 4rem; }
+.frame { background: var(--stone); min-height: 240px; }
+.frame.placeholder { display: flex; align-items: center; justify-content: center; min-height: 320px; color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 1.3rem; }
+.meta { color: var(--muted); margin: 0 0 1rem; }
+.price { font-family: var(--serif); font-size: 1.6rem; color: var(--brand); margin: 0 0 0.25rem; }
+.status { color: var(--status); font-weight: 500; margin: 0 0 1.5rem; }
+
+/* ---------- Blog page ---------- */
+.posts { max-width: 680px; }
+.post { padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1px solid var(--line); }
+.post time { color: var(--muted); font-size: 0.9rem; }
+.post img, .post .frame { margin: 1rem 0 1.25rem; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--footer-bg); color: #fff; padding: 3rem 0 2rem; margin-top: 2rem; }
+.footer-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; }
+.site-footer h2 { color: #fff; font-size: 1.6rem; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: 0.4rem; }
+.site-footer a { color: #fff; text-underline-offset: 3px; }
+.site-footer a:hover { color: var(--accent); }
+.copyright { color: var(--footer-muted); font-size: 0.9rem; margin: 0; align-self: end; }
+
+/* ---------- Keyboard focus ---------- */
+a:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.site-footer a:focus-visible { outline-color: #fff; }
+
+/* ---------- Phones and small screens ---------- */
+@media (max-width: 720px) {
+  .hero, .work, .explore, .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .work { margin-bottom: 3rem; }
+  .site-header { flex-direction: column; gap: 0.5rem; }
+  .site-header nav a { margin: 0 1.25rem 0 0; }
+  section { padding: 2.5rem 0; }
+}
+
+
+/* ---------- Contact icons in the footer ---------- */
+.contact-list li { margin-bottom: 0.75rem; }
+.contact-list a { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.contact-list a:hover { text-decoration: underline; }
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--accent);   /* soft sage from your Sulphur Yellow swatch */
+  color: var(--brand);         /* Cossack Green */
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.contact-list a:hover .icon { background: #fff; }
+
+
+/* ---------- Home page: picture in the About section ---------- */
+.about img { margin: 0 0 1.5rem; }
+
+/* ---------- Blog: jumping straight to a post (blog.html#thorfinn) ---------- */
+.post { scroll-margin-top: 1.5rem; }
+.post ul { margin: 0 0 1em; padding-left: 1.25rem; }
+
+/* ---------- Blog: photo carousel (one photo at a time) ---------- */
+.carousel {
+  --photo-height: clamp(320px, 65vh, 600px);   /* how tall the photos are */
+  position: relative;
+  margin: 1rem 0 1.5rem;
+  background: var(--stone);
+}
+.carousel:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+
+/* all slides sit on top of each other; only the .active one is visible */
+.carousel-slides { display: grid; }
+.slide { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity 0.4s ease; }
+.slide.active { opacity: 1; visibility: visible; }
+.post .slide img {
+  display: block;
+  width: 100%;
+  height: var(--photo-height);
+  object-fit: contain;      /* shows the whole photo without cropping it */
+  margin: 0;
+}
+.slide figcaption { padding: 0.75rem 1rem 0.25rem; color: var(--muted); font-size: 0.95rem; text-align: center; }
+
+/* if JavaScript is off, just stack the photos */
+.carousel:not(.js) .slide { grid-area: auto; opacity: 1; visibility: visible; margin-bottom: 1.5rem; }
+.carousel:not(.js) .carousel-slides { display: block; }
+
+/* previous / next arrows, sitting on the left and right of the photo */
+.carousel-arrow {
+  position: absolute;
+  top: calc(var(--photo-height) / 2);
+  transform: translateY(-50%);
+  width: 2.75rem; height: 2.75rem;
+  border: 0; border-radius: 50%;
+  background: rgba(35, 43, 34, 0.55);
+  color: #fff;
+  font-size: 1.8rem; line-height: 1; padding: 0 0 0.2rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.carousel-arrow:hover { background: var(--brand); }
+.carousel-arrow:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.carousel-arrow.prev { left: 0.75rem; }
+.carousel-arrow.next { right: 0.75rem; }
+
+/* the row of dots under the caption */
+.carousel-dots { display: flex; justify-content: center; gap: 0.5rem; padding: 0.5rem 0 1rem; }
+.carousel-dots button {
+  width: 0.7rem; height: 0.7rem; padding: 0;
+  border: 0; border-radius: 50%;
+  background: var(--line); cursor: pointer;
+}
+.carousel-dots button.active { background: var(--brand); }
+.carousel-dots button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
